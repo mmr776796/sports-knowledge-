@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="运动改善肥胖原理放射知识图谱">
+  <title>运动改善肥胖原理知识图谱</title>
+  <style>
+    :root {
+      --mict: #2468d6;
+      --hiit: #008f95;
+      --ct: #e58a00;
+      --mvae: #198c43;
+      --mce: #7146c7;
+      --rt: #d92e58;
+      --ink: #17233d;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: transparent; }
+    body { display: flex; justify-content: center; align-items: flex-start; overflow-x: hidden; }
+    main { width: 100%; max-width: 2800px; background: transparent; }
+    svg { display: block; width: 100%; height: auto; overflow: visible; background: transparent; }
+    text {
+      font-family: "PingFang SC", "Microsoft YaHei", "微软雅黑", "Noto Sans SC", "Hiragino Sans GB", "Source Han Sans CN", sans-serif;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-anchor: middle;
+    }
+    .branch {
+      fill: none;
+      stroke-width: 26;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .32;
+      filter: url(#brush-stroke);
+    }
+    .detail-arrow,
+    .leaf {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .24s ease, visibility .24s ease;
+    }
+    .branch.is-active .detail-arrow,
+    .leaf.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .leaf circle { stroke: rgba(255,255,255,.9); stroke-width: 5; }
+    .leaf-title { fill: #fff; font-size: 42px; font-weight: 700; letter-spacing: 3px; }
+    .title-highlight { stroke: rgba(255,255,255,.40); stroke-width: 20; stroke-linecap: round; filter: url(#brush-stroke); }
+    .leaf-body { fill: #fff; font-size: 32px; letter-spacing: 1.5px; }
+    .leaf-small { fill: #fff; font-size: 28px; letter-spacing: 1.5px; }
+    .exercise-code { fill: #fff; font-size: 48px; font-weight: 700; letter-spacing: 2px; }
+    .exercise-name { fill: #fff; font-size: 36px; font-weight: 700; letter-spacing: 2px; }
+    .center-title { fill: #fff; font-size: 46px; letter-spacing: 4px; }
+    .center-subtitle { fill: #fff; font-size: 38px; letter-spacing: 2.5px; }
+    .exercise-node { cursor: pointer; outline: none; }
+    .exercise-node image { transition: filter .18s ease, transform .18s ease; transform-box: fill-box; transform-origin: center; }
+    .exercise-node:hover image,
+    .exercise-node:focus-visible image,
+    .exercise-node.is-active image { filter: drop-shadow(0 10px 10px rgba(23,35,61,.24)); transform: scale(1.035); }
+    .sketch { stroke: #18314e; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    .skin { fill: #f4b985; }
+    .shirt { fill: #dd5a2a; }
+    .shorts { fill: #c9902f; }
+    .shoe { fill: #1f6880; }
+    .paper-line { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 2.2; stroke-dasharray: 6 8; }
+    .aura { opacity: .12; }
+    @media (prefers-reduced-motion: reduce) {
+      .detail-arrow, .leaf, .exercise-node image { transition: none; }
+    }
+    @media (max-width: 720px) {
+      main { min-width: 680px; transform-origin: top left; }
+      body { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<main id="exercise-obesity-interactive-brush-graph">
+<svg viewBox="0 0 2800 2800" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="graph-title graph-desc">
+  <title id="graph-title">运动改善肥胖原理放射知识图谱</title>
+  <desc id="graph-desc">中心为参考形象小胖墩，周围均匀排列六类运动图画，每类运动连接改善成效、运动处方和作用原理三个外圈节点。</desc>
+  <defs>
+    <filter id="soft-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#17233d" flood-opacity=".2"/>
+    </filter>
+    <filter id="pencil" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="brush-stroke" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".022 .07" numOctaves="4" seed="19" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".08"/>
+    </filter>
+    <marker id="arrow-mict" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 Q5 3 11 5 Q5 7 0 10 Q3 5 0 0Z" fill="var(--mict)"/></marker>
+    <marker id="arrow-hiit" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 Q5 3 11 5 Q5 7 0 10 Q3 5 0 0Z" fill="var(--hiit)"/></marker>
+    <marker id="arrow-ct" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 Q5 3 11 5 Q5 7 0 10 Q3 5 0 0Z" fill="var(--ct)"/></marker>
+    <marker id="arrow-mvae" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 Q5 3 11 5 Q5 7 0 10 Q3 5 0 0Z" fill="var(--mvae)"/></marker>
+    <marker id="arrow-mce" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 Q5 3 11 5 Q5 7 0 10 Q3 5 0 0Z" fill="var(--mce)"/></marker>
+    <marker id="arrow-rt" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 Q5 3 11 5 Q5 7 0 10 Q3 5 0 0Z" fill="var(--rt)"/></marker>
+
+    <!-- one consistent colored-pencil child character, redrawn into exercise poses -->
+    <g id="runner" filter="url(#pencil)">
+      <circle class="skin sketch" cx="0" cy="-92" r="43"/>
+      <path class="sketch" fill="#493425" d="M-41-105 Q-24-146 14-135 Q48-128 43-94 Q18-114-3-115 Q-23-113-41-105Z"/>
+      <circle fill="#17233d" cx="-14" cy="-92" r="5"/><circle fill="#17233d" cx="14" cy="-92" r="5"/>
+      <path class="shirt sketch" d="M-45-49 Q0-72 46-43 L38 33 Q0 52-43 29Z"/>
+      <path class="shorts sketch" d="M-43 29 Q0 43 38 33 L45 72 L3 77 L-4 57 L-21 76 L-56 60Z"/>
+      <path class="sketch" fill="none" d="M-38-29 L-86 5 L-116-22"/>
+      <path class="sketch" fill="none" d="M39-22 L82-50 L105-21"/>
+      <path class="sketch" fill="none" d="M-31 68 L-67 122 L-110 134"/>
+      <path class="sketch" fill="none" d="M22 72 L70 105 L101 88"/>
+      <path class="shoe sketch" d="M-112 125 q24-4 37 9 l-42 15 q-17-6 5-24Z"/>
+      <path class="shoe sketch" d="M93 80 q17 13 13 29 l-43 0 q-7-13 30-29Z"/>
+      <path class="paper-line" d="M-34-28 l55 7 M-27-2 l48 8 M-29 20 l45 6"/>
+    </g>
+
+    <g id="pushup" filter="url(#pencil)">
+      <circle class="skin sketch" cx="85" cy="-42" r="38"/>
+      <path class="sketch" fill="#493425" d="M50-53 q17-39 49-22 q25 12 23 39 q-33-20-72-17Z"/>
+      <path class="shirt sketch" d="M-44-54 Q16-74 69-48 L55 9 Q2 24-57 8Z"/>
+      <path class="shorts sketch" d="M-56 6 L-111 8 L-121-37 L-48-53Z"/>
+      <path class="sketch" fill="none" d="M56-8 L83 43 L106 43 M24 4 L36 51 L57 51"/>
+      <path class="sketch" fill="none" d="M-108 4 L-149 42 L-183 43 M-82 7 L-113 43 L-145 43"/>
+      <path class="shoe sketch" d="M-190 32 h42 q12 12-1 20 h-46 q-9-10 5-20Z"/>
+      <path stroke="#18314e" stroke-width="6" opacity=".55" d="M-205 56 H120"/>
+    </g>
+
+    <g id="jumprope" filter="url(#pencil)">
+      <circle class="skin sketch" cx="0" cy="-84" r="37"/>
+      <path class="sketch" fill="#493425" d="M-34-94 q14-37 46-27 q25 8 27 37 q-34-19-73-10Z"/>
+      <path class="shirt sketch" d="M-42-47 Q0-65 42-44 L34 23 Q0 39-37 22Z"/>
+      <path class="shorts sketch" d="M-37 20 H35 L42 54 L8 58 L0 42 L-7 58 L-42 52Z"/>
+      <path class="sketch" fill="none" d="M-36-28 L-78-8 M36-25 L78-4"/>
+      <path class="sketch" fill="none" d="M-20 54 L-28 111 M20 55 L29 111"/>
+      <path class="shoe sketch" d="M-42 105 h34 q14 15-2 22 h-43 q-8-12 11-22Z"/>
+      <path class="shoe sketch" d="M17 105 h34 q14 15-2 22 H7 q-9-12 10-22Z"/>
+      <path fill="none" stroke="#18314e" stroke-width="5" d="M-78-8 Q-156 33-115 126 M78-4 Q156 40 113 126"/>
+      <path fill="none" stroke="#18314e" stroke-width="5" stroke-dasharray="12 8" d="M-115 126 Q0 164 113 126"/>
+    </g>
+
+    <g id="dumbbell" filter="url(#pencil)">
+      <circle class="skin sketch" cx="0" cy="-92" r="35"/>
+      <path class="sketch" fill="#493425" d="M-33-88 q17-33 43-24 q25 7 28 36 q-32-18-71-12Z"/>
+      <path class="shirt sketch" d="M-39-40 Q0-56 39-38 L34 29 Q0 44-34 28Z"/>
+      <path class="shorts sketch" d="M-34 27 H34 L40 59 L7 62 L0 45 L-8 62 L-41 58Z"/>
+      <path class="sketch" fill="none" d="M-34-21 L-71-47 M34-19 L71-47"/>
+      <path stroke="#18314e" stroke-width="7" d="M-91-58 l34 20 M57-38 l34-20"/>
+      <path class="sketch" fill="#52657a" d="M-103-73 l15 8-13 25-15-8Z M-72-58 l14 8-12 24-15-8Z M103-73 l-15 8 13 25 15-8Z M72-58 l-14 8 12 24 15-8Z"/>
+      <path class="sketch" fill="none" d="M-18 59 L-27 108 M18 59 L27 108"/>
+      <path class="shoe sketch" d="M-39 102 h31 q13 14-2 20 h-39 q-8-11 10-20Z M15 102 h31 q13 14-2 20 H5 q-8-11 10-20Z"/>
+    </g>
+
+    <g id="football" filter="url(#pencil)">
+      <use href="#runner" transform="rotate(-7)"/>
+      <circle cx="133" cy="106" r="31" fill="#f5f1e7" stroke="#18314e" stroke-width="7"/>
+      <path fill="#18314e" d="M133 86 l12 9-5 15h-15l-5-15Z M112 102 l10 6-2 13-11-1Z M151 102 l8 7-4 12-11-2Z M124 127 l10-7 11 7-5 9h-13Z"/>
+    </g>
+
+    <g id="highjump" filter="url(#pencil)">
+      <circle class="skin sketch" cx="0" cy="-95" r="36"/>
+      <path class="sketch" fill="#493425" d="M-34-106 q12-34 43-24 q25 8 28 35 q-32-19-71-11Z"/>
+      <path class="shirt sketch" d="M-42-58 Q0-72 43-52 L34 13 Q0 32-35 14Z"/>
+      <path class="shorts sketch" d="M-35 12 H35 L40 44 L8 49 L0 33 L-8 49 L-42 43Z"/>
+      <path class="sketch" fill="none" d="M-36-37 L-72-77 M36-34 L72-72"/>
+      <path class="sketch" fill="none" d="M-18 45 L-64 76 L-97 55 M18 45 L63 76 L96 55"/>
+      <path class="shoe sketch" d="M-104 45 q23 4 28 19 l-37 9 q-13-8 9-28Z M96 45 q-23 4-28 19 l37 9 q13-8-9-28Z"/>
+    </g>
+  </defs>
+
+  <!-- connecting structure -->
+  <g aria-hidden="true">
+    <g stroke="var(--mict)" class="branch" data-id="MICT"><path d="M1400 1400 Q1368 1070 1400 750"/><path class="detail-arrow" marker-end="url(#arrow-mict)" d="M1388 752 Q1230 515 1090 315"/><path class="detail-arrow" marker-end="url(#arrow-mict)" d="M1400 742 Q1425 468 1400 275"/><path class="detail-arrow" marker-end="url(#arrow-mict)" d="M1412 752 Q1570 515 1710 315"/></g>
+    <g stroke="var(--hiit)" class="branch" data-id="HIIT"><path d="M1400 1400 Q1708 1300 1963 1075"/><path class="detail-arrow" marker-end="url(#arrow-hiit)" d="M1955 1068 Q2085 810 2188 590"/><path class="detail-arrow" marker-end="url(#arrow-hiit)" d="M1968 1070 Q2215 975 2375 838"/><path class="detail-arrow" marker-end="url(#arrow-hiit)" d="M1958 1083 Q2262 1045 2490 1122"/></g>
+    <g stroke="var(--ct)" class="branch" data-id="CT"><path d="M1400 1400 Q1708 1500 1963 1725"/><path class="detail-arrow" marker-end="url(#arrow-ct)" d="M1970 1718 Q2265 1640 2490 1670"/><path class="detail-arrow" marker-end="url(#arrow-ct)" d="M1958 1728 Q2218 1818 2375 1962"/><path class="detail-arrow" marker-end="url(#arrow-ct)" d="M1955 1735 Q2095 2010 2188 2210"/></g>
+    <g stroke="var(--mvae)" class="branch" data-id="MVAE"><path d="M1400 1400 Q1432 1730 1400 2050"/><path class="detail-arrow" marker-end="url(#arrow-mvae)" d="M1412 2048 Q1570 2285 1710 2485"/><path class="detail-arrow" marker-end="url(#arrow-mvae)" d="M1400 2058 Q1375 2332 1400 2525"/><path class="detail-arrow" marker-end="url(#arrow-mvae)" d="M1388 2048 Q1230 2285 1090 2485"/></g>
+    <g stroke="var(--mce)" class="branch" data-id="MCE"><path d="M1400 1400 Q1092 1500 837 1725"/><path class="detail-arrow" marker-end="url(#arrow-mce)" d="M830 1735 Q715 2010 612 2210"/><path class="detail-arrow" marker-end="url(#arrow-mce)" d="M832 1718 Q585 1818 425 1962"/><path class="detail-arrow" marker-end="url(#arrow-mce)" d="M842 1712 Q538 1645 310 1670"/></g>
+    <g stroke="var(--rt)" class="branch" data-id="RT"><path d="M1400 1400 Q1092 1300 837 1075"/><path class="detail-arrow" marker-end="url(#arrow-rt)" d="M830 1085 Q538 1045 310 1122"/><path class="detail-arrow" marker-end="url(#arrow-rt)" d="M838 1068 Q585 975 425 838"/><path class="detail-arrow" marker-end="url(#arrow-rt)" d="M848 1065 Q715 810 612 590"/></g>
+  </g>
+
+  <!-- outer circles: every group uses the same order: 改善成效 → 运动处方 → 作用原理 -->
+  <g class="leaf" data-id="MICT" transform="translate(1049 252)"><circle r="170" fill="var(--mict)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">改善成效</text><text class="leaf-body" y="-5">BMI −1.74 kg/m²</text><text class="leaf-body" y="39">体脂 −2.58%</text></g>
+  <g class="leaf" data-id="MICT" transform="translate(1400 200)"><circle r="170" fill="var(--mict)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">运动处方</text><text class="leaf-body" y="-20">每周 3–6 次</text><text class="leaf-body" y="24">每次 30–90 分钟</text><text class="leaf-body" y="68">周期 8–24 周</text></g>
+  <g class="leaf" data-id="MICT" transform="translate(1751 252)"><circle r="170" fill="var(--mict)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">作用原理</text><text class="leaf-small" y="-28">中等强度持续有氧</text><text class="leaf-small" y="10">脂肪氧化效率较高</text><text class="leaf-small" y="48">总能量消耗较大</text><text class="leaf-small" y="86">依从性较好</text></g>
+
+  <g class="leaf" data-id="HIIT" transform="translate(2218 522)"><circle r="170" fill="var(--hiit)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">改善成效</text><text class="leaf-body" y="-5">BMI −1.44 kg/m²</text><text class="leaf-body" y="39">体脂 −2.48%</text></g>
+  <g class="leaf" data-id="HIIT" transform="translate(2439 800)"><circle r="170" fill="var(--hiit)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">运动处方</text><text class="leaf-body" y="-20">每周 2–3 次</text><text class="leaf-body" y="24">每次 5–30 分钟</text><text class="leaf-body" y="68">周期 4–16 周</text></g>
+  <g class="leaf" data-id="HIIT" transform="translate(2569 1130)"><circle r="170" fill="var(--hiit)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">作用原理</text><text class="leaf-small" y="-28">高强度爆发与间歇</text><text class="leaf-small" y="10">运动后过量氧耗</text><text class="leaf-small" y="48">用时少、效率高</text><text class="leaf-small" y="86">改善接近 MICT</text></g>
+
+  <g class="leaf" data-id="CT" transform="translate(2569 1670)"><circle r="170" fill="var(--ct)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">改善成效</text><text class="leaf-body" y="-5">BMI −1.04 kg/m²</text><text class="leaf-body" y="39">体脂 −3.00%</text></g>
+  <g class="leaf" data-id="CT" transform="translate(2439 2000)"><circle r="170" fill="var(--ct)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">运动处方</text><text class="leaf-body" y="-20">每周 2–5 次</text><text class="leaf-body" y="24">每次 45–60 分钟</text><text class="leaf-body" y="68">周期 8–24 周</text></g>
+  <g class="leaf" data-id="CT" transform="translate(2218 2278)"><circle r="170" fill="var(--ct)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">作用原理</text><text class="leaf-small" y="-28">有氧运动消耗热量</text><text class="leaf-small" y="10">抗阻训练增加瘦体重</text><text class="leaf-small" y="48">提升静息代谢率</text><text class="leaf-small" y="86">协同降低体脂最多</text></g>
+
+  <g class="leaf" data-id="MVAE" transform="translate(1751 2548)"><circle r="170" fill="var(--mvae)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">改善成效</text><text class="leaf-body" y="-5">BMI −0.95 kg/m²</text><text class="leaf-body" y="39">体脂 −2.19%</text></g>
+  <g class="leaf" data-id="MVAE" transform="translate(1400 2600)"><circle r="170" fill="var(--mvae)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">运动处方</text><text class="leaf-body" y="-20">每周 3–5 次</text><text class="leaf-body" y="24">每次 30–60 分钟</text><text class="leaf-body" y="68">周期 8–16 周</text></g>
+  <g class="leaf" data-id="MVAE" transform="translate(1049 2548)"><circle r="170" fill="var(--mvae)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">作用原理</text><text class="leaf-small" y="-28">提高有氧运动强度</text><text class="leaf-small" y="10">单位时间消耗更多</text><text class="leaf-small" y="48">BMI 与体脂均有</text><text class="leaf-small" y="86">显著改善</text></g>
+
+  <g class="leaf" data-id="MCE" transform="translate(582 2278)"><circle r="170" fill="var(--mce)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">改善成效</text><text class="leaf-body" y="-5">BMI 未评估</text><text class="leaf-body" y="39">体脂 −1.85%</text></g>
+  <g class="leaf" data-id="MCE" transform="translate(361 2000)"><circle r="170" fill="var(--mce)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">运动处方</text><text class="leaf-body" y="-20">每周 2–4 次</text><text class="leaf-body" y="24">每次 40–60 分钟</text><text class="leaf-body" y="68">周期 8–16 周</text></g>
+  <g class="leaf" data-id="MCE" transform="translate(231 1670)"><circle r="170" fill="var(--mce)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">作用原理</text><text class="leaf-small" y="-28">融合多种运动模式</text><text class="leaf-small" y="10">趣味性与参与度高</text><text class="leaf-small" y="48">显著改善体脂</text><text class="leaf-small" y="86">适合长期坚持</text></g>
+
+  <g class="leaf" data-id="RT" transform="translate(231 1130)"><circle r="170" fill="var(--rt)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">改善成效</text><text class="leaf-body" y="-5">BMI −0.83 kg/m²</text><text class="leaf-body" y="39">体脂 −2.68%</text></g>
+  <g class="leaf" data-id="RT" transform="translate(361 800)"><circle r="170" fill="var(--rt)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">运动处方</text><text class="leaf-body" y="-20">每周 2–3 次</text><text class="leaf-body" y="24">每次 30–60 分钟</text><text class="leaf-body" y="68">周期 8–20 周</text></g>
+  <g class="leaf" data-id="RT" transform="translate(582 522)"><circle r="170" fill="var(--rt)"/><line class="title-highlight" x1="-88" y1="-70" x2="88" y2="-70"/><text class="leaf-title" y="-75">作用原理</text><text class="leaf-small" y="-28">阻力负荷刺激肌肉</text><text class="leaf-small" y="10">增加瘦体重</text><text class="leaf-small" y="48">提高静息代谢率</text><text class="leaf-small" y="86">降低体脂效果突出</text></g>
+
+  <!-- six exercise illustrations -->
+  <a href="#MICT" class="exercise-node" data-id="MICT" aria-expanded="false" aria-label="MICT 中等强度持续训练，点击展开详情"><g>
+    <image href="assets/mict-reference-style-trimmed.png" xlink:href="assets/mict-reference-style-trimmed.png" x="1210" y="465" width="380" height="400" preserveAspectRatio="xMidYMid meet"/>
+    <text class="exercise-code" x="1400" y="940">MICT</text><text class="exercise-name" x="1400" y="988">中等强度持续训练</text>
+  </g></a>
+  <a href="#HIIT" class="exercise-node" data-id="HIIT" aria-expanded="false" aria-label="HIIT 高强度间歇训练，点击展开详情"><g>
+    <image href="assets/hiit-reference-style-trimmed.png" xlink:href="assets/hiit-reference-style-trimmed.png" x="1733" y="860" width="460" height="305" preserveAspectRatio="xMidYMid meet"/>
+    <text class="exercise-code" x="1963" y="1235">HIIT</text><text class="exercise-name" x="1963" y="1283">高强度间歇训练</text>
+  </g></a>
+  <a href="#CT" class="exercise-node" data-id="CT" aria-expanded="false" aria-label="CT 有氧抗阻结合训练，点击展开详情"><g>
+    <image href="assets/ct-reference-style-trimmed.png" xlink:href="assets/ct-reference-style-trimmed.png" x="1728" y="1535" width="470" height="305" preserveAspectRatio="xMidYMid meet"/>
+    <text class="exercise-code" x="1963" y="1920">CT</text><text class="exercise-name" x="1963" y="1968">有氧-抗阻结合训练</text>
+  </g></a>
+  <a href="#MVAE" class="exercise-node" data-id="MVAE" aria-expanded="false" aria-label="MVAE 中高强度有氧运动，点击展开详情"><g>
+    <image href="assets/mvae-reference-style-trimmed.png" xlink:href="assets/mvae-reference-style-trimmed.png" x="1225" y="1840" width="350" height="370" preserveAspectRatio="xMidYMid meet"/>
+    <text class="exercise-code" x="1400" y="2285">MVAE</text><text class="exercise-name" x="1400" y="2333">中高强度有氧运动</text>
+  </g></a>
+  <a href="#MCE" class="exercise-node" data-id="MCE" aria-expanded="false" aria-label="MCE 复合运动方案，点击展开详情"><g>
+    <image href="assets/mce-reference-style-trimmed.png" xlink:href="assets/mce-reference-style-trimmed.png" x="602" y="1530" width="470" height="310" preserveAspectRatio="xMidYMid meet"/>
+    <text class="exercise-code" x="837" y="1920">MCE</text><text class="exercise-name" x="837" y="1968">复合运动方案</text>
+  </g></a>
+  <a href="#RT" class="exercise-node" data-id="RT" aria-expanded="false" aria-label="RT 抗阻训练，点击展开详情"><g>
+    <image href="assets/rt-reference-style-trimmed.png" xlink:href="assets/rt-reference-style-trimmed.png" x="607" y="890" width="460" height="285" preserveAspectRatio="xMidYMid meet"/>
+    <text class="exercise-code" x="837" y="1235">RT</text><text class="exercise-name" x="837" y="1283">抗阻训练</text>
+  </g></a>
+
+  <!-- central reference character and title badge -->
+  <g filter="url(#soft-shadow)" aria-label="小胖墩：运动干预的科学密码">
+    <image href="assets/central-child-with-scale.png" xlink:href="assets/central-child-with-scale.png" x="1195" y="1010" width="410" height="790" preserveAspectRatio="xMidYMid meet"/>
+    <ellipse cx="1400" cy="1392" rx="205" ry="116" fill="#111827" opacity=".96"/>
+    <text class="center-title" x="1400" y="1378">“小胖墩”</text>
+    <text class="center-subtitle" x="1400" y="1432">运动干预的科学密码</text>
+  </g>
+</svg>
+<script>
+(function () {
+  var root = document.getElementById('exercise-obesity-interactive-brush-graph');
+  if (!root) return;
+  var nodes = Array.from(root.querySelectorAll('.exercise-node'));
+  var branches = Array.from(root.querySelectorAll('.branch[data-id]'));
+  var leaves = Array.from(root.querySelectorAll('.leaf[data-id]'));
+
+  function closeAll() {
+    nodes.forEach(function (node) {
+      node.classList.remove('is-active');
+      node.setAttribute('aria-expanded', 'false');
+    });
+    branches.forEach(function (branch) { branch.classList.remove('is-active'); });
+    leaves.forEach(function (leaf) { leaf.classList.remove('is-active'); });
+  }
+
+  nodes.forEach(function (node) {
+    node.addEventListener('click', function (event) {
+      event.preventDefault();
+      var id = node.getAttribute('data-id');
+      var wasActive = node.classList.contains('is-active');
+      closeAll();
+      if (wasActive) return;
+      node.classList.add('is-active');
+      node.setAttribute('aria-expanded', 'true');
+      branches.forEach(function (branch) {
+        if (branch.getAttribute('data-id') === id) branch.classList.add('is-active');
+      });
+      leaves.forEach(function (leaf) {
+        if (leaf.getAttribute('data-id') === id) leaf.classList.add('is-active');
+      });
+    });
+  });
+})();
+</script>
+</main>
+</body>
+</html>
